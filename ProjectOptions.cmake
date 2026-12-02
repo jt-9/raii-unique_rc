@@ -55,6 +55,9 @@ macro(urc_supports_sanitizers)
 endmacro()
 
 macro(urc_setup_options)
+  set(CMAKE_CXX_VISIBILITY_PRESET hidden)
+  set(CMAKE_VISIBILITY_INLINES_HIDDEN ON)
+
   option(urc_ENABLE_HARDENING "Enable hardening" ON)
   option(urc_ENABLE_COVERAGE "Enable coverage reporting" OFF)
   cmake_dependent_option(
