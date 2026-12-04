@@ -26,6 +26,7 @@ function(add_lib_interface lib_name)
           include/urc/unique_rc.hpp
           include/urc/unique_ptr.hpp
           include/urc/unique_coroutine_handle.hpp
+          include/urc/util_conv.hpp
   )
 
   if (WIN32)
