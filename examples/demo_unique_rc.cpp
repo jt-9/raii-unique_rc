@@ -11,6 +11,7 @@
 #include "urc/memory_free.hpp"
 #include "urc/unique_ptr.hpp"
 #include "urc/unique_rc.hpp"
+#include "urc/util_conv.hpp"
 
 #include <memory>
 #include <utility>
@@ -261,6 +262,18 @@ int main() noexcept
       ptrB.get_deleter().m_tag);
   }
   //*/
+
+  {
+    std::puts("=======================================================");
+    const auto kVal1 = -31415926;
+    std::unique_ptr sptr1 = std::make_unique<int>(kVal1);
+    const auto* const raw_ptr = sptr1.get();
+
+    const raii::unique_ptr ptr1 = raii::from_std_unique(std::move(sptr1));
+
+    std::println(
+      "std::unique_ptr initialised address: {}, then moved to raii::unique_ptr {}, value: {}", static_cast<const void *>(raw_ptr), static_cast<const void *>(ptr1.get()), *ptr1.get());
+  }
 
   return 0;
 }

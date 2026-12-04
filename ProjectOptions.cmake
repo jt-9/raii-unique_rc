@@ -78,7 +78,6 @@ macro(urc_setup_options)
     option(urc_ENABLE_SANITIZER_UNDEFINED "Enable undefined sanitizer" OFF)
     option(urc_ENABLE_SANITIZER_THREAD "Enable thread sanitizer" OFF)
     option(urc_ENABLE_SANITIZER_MEMORY "Enable memory sanitizer" OFF)
-    option(urc_ENABLE_UNITY_BUILD "Enable unity builds" OFF)
     option(urc_ENABLE_CLANG_TIDY "Enable clang-tidy" OFF)
     option(urc_ENABLE_CPPCHECK "Enable cpp-check analysis" OFF)
     option(urc_ENABLE_PCH "Enable precompiled headers" OFF)
@@ -93,7 +92,6 @@ macro(urc_setup_options)
     option(urc_ENABLE_SANITIZER_UNDEFINED "Enable undefined sanitizer" ${SUPPORTS_UBSAN})
     option(urc_ENABLE_SANITIZER_THREAD "Enable thread sanitizer" OFF)
     option(urc_ENABLE_SANITIZER_MEMORY "Enable memory sanitizer" OFF)
-    option(urc_ENABLE_UNITY_BUILD "Enable unity builds" OFF)
     option(urc_ENABLE_CLANG_TIDY "Enable clang-tidy" ON)
     option(urc_ENABLE_CPPCHECK "Enable cpp-check analysis" ON)
     option(urc_ENABLE_PCH "Enable precompiled headers" OFF)
@@ -111,7 +109,6 @@ macro(urc_setup_options)
       urc_ENABLE_SANITIZER_UNDEFINED
       urc_ENABLE_SANITIZER_THREAD
       urc_ENABLE_SANITIZER_MEMORY
-      urc_ENABLE_UNITY_BUILD
       urc_ENABLE_CLANG_TIDY
       urc_ENABLE_CPPCHECK
       urc_ENABLE_COVERAGE
@@ -185,8 +182,6 @@ macro(urc_local_options)
     ${urc_ENABLE_SANITIZER_UNDEFINED}
     ${urc_ENABLE_SANITIZER_THREAD}
     ${urc_ENABLE_SANITIZER_MEMORY})
-
-  set_target_properties(urc_project_options PROPERTIES UNITY_BUILD ${urc_ENABLE_UNITY_BUILD})
 
   if(urc_ENABLE_PCH)
     target_precompile_headers(

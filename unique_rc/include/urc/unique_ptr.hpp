@@ -453,15 +453,15 @@ template<typename T, class D>
   return lhs.get() <=> static_cast<pointer>(nullptr);
 }
 
-template<typename H, class D>
-  requires /*std::is_swappable_v<D> ||*/ std::swappable<D>
-raii_inline constexpr void swap(unique_ptr<H, D> &lhs, unique_ptr<H, D> &rhs) noexcept(
+template<typename T, class D>
+  requires std::swappable<D>
+raii_inline constexpr void swap(unique_ptr<T, D> &lhs, unique_ptr<T, D> &rhs) noexcept(
   noexcept(std::is_nothrow_swappable_v<D>))
 { lhs.swap(rhs); }
 
-template<typename H, class D>
+template<typename T, class D>
   requires std::negation_v<std::is_swappable<D>>
-void swap(unique_ptr<H, D> &lhs, unique_ptr<H, D> &rhs) = delete;
+void swap(unique_ptr<T, D> &lhs, unique_ptr<T, D> &rhs) = delete;
 
 
 // make_unique and make_unique_for_overwrite
