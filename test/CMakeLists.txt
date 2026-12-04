@@ -211,7 +211,9 @@ target_link_libraries(
           Catch2::Catch2WithMain)
 
 target_compile_features(relaxed_constexpr_tests PUBLIC cxx_std_23)
-target_compile_definitions(relaxed_constexpr_tests PRIVATE -DCATCH_CONFIG_RUNTIME_STATIC_REQUIRE -DRAII_NO_REQUIRE_CLASS_FOR_MEMBER_ACCESS_OPERATOR)
+target_compile_definitions(relaxed_constexpr_tests PRIVATE -DCATCH_CONFIG_RUNTIME_STATIC_REQUIRE)
+target_compile_definitions(relaxed_constexpr_tests PRIVATE -DRAII_URC_NO_REQUIRE_CLASS_FOR_MEMBER_ACCESS_OPERATOR)
+target_compile_definitions(relaxed_constexpr_tests PRIVATE -DRAII_URC_DISABLE_SELF_RESET_CHECK)
 target_include_directories(relaxed_constexpr_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/${TEST_HEADER_PREFIX})
 
 catch_discover_tests(
