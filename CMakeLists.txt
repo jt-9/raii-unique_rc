@@ -16,6 +16,7 @@ project(
     UniqueRC 
     DESCRIPTION "Generic unique RAII lib"
     LANGUAGES CXX
+    VERSION 0.1.0
 )
 
 include(cmake/PreventInSourceBuilds.cmake)
